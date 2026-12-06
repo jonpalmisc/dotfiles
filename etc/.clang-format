@@ -19,6 +19,7 @@ BreakBeforeCloseBracketFunction: true
 
 BreakBeforeBinaryOperators: NonAssignment
 
+AllowShortFunctionsOnASingleLine: false
 PenaltyReturnTypeOnItsOwnLine: 1000
 
 QualifierAlignment: Right

@@ -28,3 +28,5 @@ if [ -f /Applications/Emacs.app/Contents/MacOS/Emacs ]; then
 fi
 
 export VISUAL="$EDITOR"
+
+export DISABLE_TELEMETRY=1 # 2026 moment, smh.

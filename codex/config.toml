@@ -1,0 +1,13 @@
+approvals_reviewer = "auto_review"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
+
+[tui]
+theme = "ansi"
+screen_reader_detection_done = true
+
+[tui.keymap.global]
+open_external_editor = "ctrl-'"
+
+[tui.keymap.list]
+cancel = ["esc", "ctrl-g"]

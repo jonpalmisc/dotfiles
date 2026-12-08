@@ -1,0 +1,44 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-keybindings.json",
+  "$docs": "https://code.claude.com/docs/en/keybindings",
+  "bindings": [
+    {
+      "context": "Chat",
+      "bindings": {
+        "shift+enter": "chat:newline",
+        "ctrl+j": "chat:newline",
+        "alt+enter": "chat:newline",
+        "ctrl+'": "chat:externalEditor",
+        "ctrl+g": null
+      }
+    },
+    {
+      "context": "Autocomplete",
+      "bindings": {
+        "ctrl+p": "autocomplete:previous",
+        "ctrl+n": "autocomplete:next",
+        "ctrl+g": "autocomplete:dismiss"
+      }
+    },
+    {
+      "context": "Select",
+      "bindings": {
+        "ctrl+g": "select:cancel"
+      }
+    },
+    {
+      "context": "Confirmation",
+      "bindings": {
+        "ctrl+p": "confirm:previous",
+        "ctrl+n": "confirm:next",
+        "ctrl+g": "confirm:no"
+      }
+    },
+    {
+      "context": "Settings",
+      "bindings": {
+        "ctrl+g": "confirm:no"
+      }
+    }
+  ]
+}

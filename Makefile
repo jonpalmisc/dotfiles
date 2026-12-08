@@ -2,6 +2,8 @@ RM	:= rm -fr
 LN	:= ln -s -f
 
 BN_CONFIG_PATH		:= ~/Library/Application\ Support/Binary\ Ninja
+CLAUDE_CONFIG_PATH	:= ~/.claude
+CODEX_CONFIG_PATH	:= ~/.codex
 EMACS_CONFIG_PATH	:= ~/.emacs.d
 EMAKE_CONFIG_PATH	:= ~/.config/emake.toml
 GHOSTTY_CONFIG_PATH	:= ~/.config/ghostty
@@ -30,6 +32,17 @@ bn:
 	$(RM) $(BN_CONFIG_PATH)/startup.py
 	$(LN) `pwd`/$@/startup.py $(BN_CONFIG_PATH)/startup.py
 	$(LN) `pwd`/$@/settings.json $(BN_CONFIG_PATH)/settings.json
+
+.PHONY: claude
+claude:
+	mkdir -p $(CLAUDE_CONFIG_PATH)
+	$(LN) `pwd`/claude/settings.json $(CLAUDE_CONFIG_PATH)/settings.json
+	$(LN) `pwd`/claude/keybindings.json $(CLAUDE_CONFIG_PATH)/keybindings.json
+
+.PHONY: codex
+codex:
+	mkdir -p $(CODEX_CONFIG_PATH)
+	$(LN) `pwd`/codex/config.toml $(CODEX_CONFIG_PATH)/config.toml
 
 .PHONY: emacs
 emacs:

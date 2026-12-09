@@ -124,6 +124,12 @@
 (when (string= system-type "darwin")
   (setopt dired-use-ls-dired nil))
 
+;; Don't make a million dired buffers.
+(setq dired-kill-when-opening-new-dired-buffer t)
+
+;; Hide permissions/owner by default in dired.
+(add-hook 'dired-mode-hook #'dired-hide-details-mode)
+
 ;; Emacs has very strange defaults for indentation, and formatting
 ;; styles vary from project to project. It is best to mimic the
 ;; existing indentation style, which can be guessed from the buffer
@@ -325,6 +331,15 @@
   :when jp/full-mode
   :after yasnippet
   :config (yasnippet-snippets-initialize))
+
+;; Tree-style expansion in dired.
+(use-package dired-subtree
+  :when jp/full-mode
+  :after dired
+  :bind (:map dired-mode-map
+	      ;; XXX: `<tab>' doesn't work in terminal.
+              ("TAB" . dired-subtree-toggle)
+              ("<backtab>" . dired-subtree-cycle)))
 
 ;; Graphical, interactive Git interface.
 (use-package magit

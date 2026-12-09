@@ -397,8 +397,6 @@
 	  python-mode
 	  js-mode
 	  rust-mode) . jp/eglot-ensure-most-of-the-time)
-  :bind (("C-; r" . eglot-rename)
-	 ("C-; a" . eglot-code-actions))
   :config
   (add-to-list 'eglot-server-programs '((python-mode) . ("ty" "server")))
   :custom
@@ -417,6 +415,12 @@
   ;; Don't want either of these anti-features.
   (eglot-ignored-server-capabilities '(:inlayHintProvider
 				       :documentOnTypeFormattingProvider)))
+
+;; New package in Emacs 31, supercedes the equivalent Eglot actions.
+(use-package refactor
+  :when jp/full-mode
+  :bind (("C-; r" . refactor-rename)
+	 ("C-; a" . refactor)))
 
 ;; Good integration with Ripgrep.
 (use-package rg

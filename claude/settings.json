@@ -13,5 +13,6 @@
   "autoCompactEnabled": true,
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": false,
-  "attribution": false
+  "attribution": false,
+  "autoMemoryEnabled": false
 }

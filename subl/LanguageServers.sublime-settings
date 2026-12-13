@@ -24,6 +24,11 @@
     "command": ["sourcekit-lsp"],
     "selector": "source.swift",
   },
+  "zls": {
+    "enabled": true,
+    "command": ["zls"],
+    "selector": "source.zig",
+  },
   "typescript-language-server": {
     "enabled": true,
     "command": ["typescript-language-server", "--stdio"],

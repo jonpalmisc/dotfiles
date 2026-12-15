@@ -172,7 +172,7 @@ if full then
   })
   vim.cmd("colorscheme modus")
 
-  require("nvim-autopairs").setup({})
+  require("nvim-autopairs").setup({ map_cr = false })
   require("mini.pick").setup()
   require("diffview").setup({})
 
@@ -210,6 +210,16 @@ end
 --[[  KEYBINDINGS  ]]
 
 local map = vim.keymap.set
+
+map("i", "<CR>", function()
+  if vim.fn.pumvisible() == 1 then
+    return vim.keycode("<C-y>")
+  end
+  if full then
+    return require("nvim-autopairs").autopairs_cr()
+  end
+  return vim.keycode("<CR>")
+end, { expr = true, replace_keycodes = false })
 
 -- Quickly find files.
 map("n", "<leader>P", ":find ")

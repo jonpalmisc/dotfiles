@@ -16,6 +16,8 @@ defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool false
 defaults write com.apple.AppleMultitouchTrackpad FirstClickThreshold -int 0
 defaults write com.apple.AppleMultitouchTrackpad SecondClickThreshold -int 0
 
+defaults write -g AppleICUForce24HourTime -bool YES
+
 # ===------------------------------------------------------------------------===
 
 # Configure dock appearance
@@ -29,12 +31,21 @@ defaults write com.apple.finder ShowHardDrivesOnDesktop -bool true
 defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool true
 defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool true
 
+# Finder stuff
+defaults write com.apple.finder ShowPathbar -bool YES
+defaults write com.apple.finder ShowStatusBar -bool YES
+defaults write com.apple.finder QuitMenuItem -bool YES
+
 # Remove delay to grab the path in Finder window titles
 defaults write NSGlobalDomain "NSToolbarTitleViewRolloverDelay" -float "0"
 
 # Show all extensions & don't warn on changes
-defaults write NSGlobalDomain "AppleShowAllExtensions" -bool "true"
+defaults write NSGlobalDomain AppleShowAllExtensions -bool "true"
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
+
+# Get rid of slow animations
+defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
+defaults write com.apple.universalaccess reduceMotion -bool true
 
 # ===------------------------------------------------------------------------===
 
@@ -42,7 +53,7 @@ defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 defaults write com.apple.TextEdit "RichText" -bool "false"
 
 # Enable the developer menu in Safari
-defaults write com.apple.Safari IncludeDevelopMenu -bool true
+defaults write com.apple.Safari.SandboxBroker ShowDevelopMenu -bool true
 
 # Don't open files (read: unzip archives) upon download completion
 defaults write com.apple.Safari AutoOpenSafeDownloads -bool false

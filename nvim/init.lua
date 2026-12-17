@@ -224,9 +224,6 @@ end, { expr = true, replace_keycodes = false })
 -- Quickly find files.
 map("n", "<leader>P", ":find ")
 
--- Make `C-l` center & clear highlight.
-map("n", "<C-l>", "zz:noh<CR>")
-
 -- Re-center after `C-u` and `C-d`.
 map("n", "<C-d>", "<C-d>zz")
 map("n", "<C-u>", "<C-u>zz")

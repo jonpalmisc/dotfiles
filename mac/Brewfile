@@ -1,0 +1,24 @@
+brew "git"
+
+brew "gnupg"
+brew "pinentry-mac"
+
+brew "neovim"
+
+brew "fd"
+brew "ripgrep"
+brew "tree"
+brew "nnn"
+
+brew "autoconf"
+brew "automake"
+brew "libtool"
+brew "pkgconf"
+
+brew "cmake"
+brew "ninja"
+
+brew "clang-format"
+
+brew "shellcheck"
+brew "shfmt"

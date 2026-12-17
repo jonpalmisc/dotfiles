@@ -75,13 +75,6 @@ vim.opt.textwidth = 100 -- Hard-wrap at 100 columns (ignoring language-specific 
 vim.opt.joinspaces = false -- Single space after period on join.
 vim.opt.formatoptions = vim.opt.formatoptions - "t" -- Don't auto-wrap code.
 
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "rust",
-  callback = function()
-    vim.opt_local.textwidth = 100
-  end,
-})
-
 vim.opt.conceallevel = 0 -- Don't hide characters, e.g. in Markdown.
 
 vim.opt.ignorecase = true -- Ignore case when searching.
@@ -122,13 +115,6 @@ vim.opt.showmatch = true -- Highlight character pairs.
 vim.opt.cursorline = true -- Highlight line with cursor.
 
 vim.opt.colorcolumn = "+1" -- Show fill column indicator.
-
--- Show trailing whitespace as a red background (instead of dots).
-vim.api.nvim_create_autocmd({ "ColorScheme", "VimEnter" }, {
-  callback = function()
-    vim.api.nvim_set_hl(0, "Whitespace", { bg = "#cc3333", fg = "#cc3333" })
-  end,
-})
 
 vim.opt.wildoptions = "pum" -- Use popup menu for command completion.
 

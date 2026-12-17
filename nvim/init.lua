@@ -120,6 +120,8 @@ vim.opt.wildoptions = "pum" -- Use popup menu for command completion.
 
 vim.opt.termguicolors = true -- Use better colors in terminal.
 
+vim.opt.showtabline = 0 -- I don't like how it looks.
+
 --[[  PERFORMANCE  ]]
 
 vim.opt.synmaxcol = 160 -- Don't syntax highlight past 160 characters.
